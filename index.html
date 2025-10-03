@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Improbidade Administrativa (51-100)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .option-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .option-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .correct {
+            background-color: #10B981 !important; /* green-500 */
+            color: white !important;
+            border-color: #059669 !important; /* green-600 */
+        }
+        .incorrect {
+            background-color: #EF4444 !important; /* red-500 */
+            color: white !important;
+            border-color: #DC2626 !important; /* red-600 */
+        }
+        .selected {
+            background-color: #3B82F6; /* blue-500 */
+            color: white;
+            border-color: #2563EB; /* blue-600 */
+        }
+        /* Custom scrollbar for justification */
+        #justification-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        #justification-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        #justification-content::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        #justification-content::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <div id="quiz-container" class="w-full max-w-4xl bg-white rounded-2xl shadow-xl p-6 md:p-8">
+        
+        <!-- Header -->
+        <div class="mb-6">
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-800 text-center">Quiz: Lei de Improbidade Administrativa</h1>
+            <p class="text-center text-gray-500 mt-1">Questões 51 a 100</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-gray-200 rounded-full h-2.5 mb-6">
+            <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div>
+        </div>
+
+        <!-- Question Area -->
+        <div id="question-area">
+            <h2 id="question-number" class="text-lg font-semibold text-blue-700 mb-2"></h2>
+            <p id="question-text" class="text-gray-700 text-lg leading-relaxed"></p>
+        </div>
+
+        <!-- Options Area -->
+        <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
+            <!-- Options will be inserted here by JS -->
+        </div>
+        
+        <!-- Justification Area -->
+        <div id="justification-area" class="hidden mt-6">
+            <h3 id="feedback-title" class="text-xl font-bold mb-3"></h3>
+            <div id="justification-content" class="bg-gray-50 border border-gray-200 rounded-lg p-4 max-h-64 overflow-y-auto">
+                <p class="mb-2"><strong class="text-gray-800">Justificativa:</strong> <span id="justification-text" class="text-gray-600"></span></p>
+                <p class="mb-2"><strong class="text-gray-800">Página do Arquivo:</strong> <span id="page-ref" class="text-gray-600"></span></p>
+                <p class="mb-2"><strong class="text-gray-800">Artigo Citado:</strong> <span id="article-ref" class="text-gray-600"></span></p>
+                <div class="mt-2 pt-2 border-t">
+                    <strong class="text-gray-800">Transcrição do Artigo:</strong>
+                    <blockquote id="article-transcription" class="mt-1 text-sm text-gray-600 italic bg-gray-100 p-2 rounded"></blockquote>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex justify-between items-center mt-8">
+            <button id="prev-btn" class="bg-gray-300 text-gray-800 font-bold py-2 px-6 rounded-lg hover:bg-gray-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Anterior</button>
+            <span id="question-counter" class="text-sm font-medium text-gray-500"></span>
+            <button id="next-btn" class="bg-blue-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Próxima</button>
+        </div>
+
+    </div>
+    
+    <!-- Final Score Screen -->
+    <div id="score-container" class="hidden w-full max-w-4xl bg-white rounded-2xl shadow-xl p-8 text-center">
+         <h2 class="text-3xl font-bold text-gray-800 mb-4">Quiz Finalizado!</h2>
+         <p class="text-xl text-gray-600 mb-6">Sua pontuação final é:</p>
+         <p id="final-score" class="text-6xl font-bold text-blue-600 mb-8"></p>
+         <button id="restart-btn" class="bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 transition-colors text-lg">Refazer o Quiz</button>
+    </div>
+
+
+<script>
+    const quizData = [
+        // Questão 51
+        {
+            id: 51,
+            question: "Jonas, servidor público, praticou ato de improbidade que importou em enriquecimento ilícito (Art. 9º), acrescendo ilicitamente R$ 200.000,00 ao seu patrimônio. Após o devido processo legal, ele foi condenado. De acordo com o Art. 12, I, da Lei nº 8.429/92, qual é o prazo máximo de suspensão dos direitos políticos e de proibição de contratar com o poder público aplicável a Jonas?",
+            options: {
+                A: "Suspensão dos direitos políticos até 12 anos e proibição de contratar até 12 anos.",
+                B: "Suspensão dos direitos políticos até 14 anos e proibição de contratar não superior a 14 anos.",
+                C: "Suspensão dos direitos políticos até 8 anos e proibição de contratar até 10 anos.",
+                D: "Suspensão dos direitos políticos não se aplica, apenas perda da função pública e proibição de contratar até 14 anos.",
+                E: "Suspensão dos direitos políticos até 10 anos e proibição de contratar até 10 anos.",
+                F: "Suspensão dos direitos políticos até 14 anos e proibição de contratar não superior a 12 anos."
+            },
+            answer: 'B',
+            page: 40,
+            article: "Art. 12, I, da Lei nº 8.429/92",
+            transcription: "Art. 12. Independentemente do ressarcimento integral do dano patrimonial, se efetivo, e das sanções penais comuns e de responsabilidade, cíveis e administrativas previstas na legislação específica, está o responsável pelo ato de improbidade sujeito às seguintes cominações, que podem ser aplicadas isolada ou cumulativamente, de acordo com a gravidade do fato: I - na hipótese do art. 9º desta Lei, perda dos bens ou valores acrescidos ilicitamente ao patrimônio, perda da função pública, suspensão dos direitos políticos até 14 (catorze) anos, pagamento de multa civil equivalente ao valor do acréscimo patrimonial e proibição de contratar com o poder público ou de receber benefícios ou incentivos fiscais ou creditícios, direta ou indiretamente, ainda que por intermédio de pessoa jurídica da qual seja sócio majoritário, pelo prazo não superior a 14 (catorze) anos;"
+        },
+        // Questão 52
+        {
+            id: 52,
+            question: "Lúcia, prefeita, praticou ato de improbidade que causou lesão ao erário no valor de R$ 1.000.000,00 (Art. 10), sem que tenha havido enriquecimento ilícito de sua parte. Ao ser condenada, o juiz deverá aplicar as sanções previstas no Art. 12, II, da Lei nº 8.429/92. Assinale a alternativa que descreve corretamente as sanções de suspensão dos direitos políticos e de multa civil para este caso.",
+            options: {
+                A: "Suspensão dos direitos políticos até 14 anos e multa civil equivalente ao valor do acréscimo patrimonial.",
+                B: "Suspensão dos direitos políticos até 12 anos e multa civil equivalente ao valor do dano.",
+                C: "Não há suspensão dos direitos políticos e a multa civil é de até 24 vezes o valor da remuneração.",
+                D: "Suspensão dos direitos políticos até 12 anos e multa civil equivalente ao dobro do valor do dano.",
+                E: "Suspensão dos direitos políticos até 10 anos e multa civil equivalente a 50% do valor do dano.",
+                F: "Suspensão dos direitos políticos até 14 anos e multa civil equivalente ao valor do dano."
+            },
+            answer: 'B',
+            page: 41,
+            article: "Art. 12, II, da Lei nº 8.429/92",
+            transcription: "Art. 12, II - na hipótese do art. 10 desta Lei, perda da função pública, suspensão dos direitos políticos até 12 (doze) anos, pagamento de multa civil equivalente ao valor do dano e proibição de contratar com o poder público ou de receber benefícios ou incentivos fiscais ou creditícios, direta ou indiretamente, ainda que por intermédio de pessoa jurídica da qual seja sócio majoritário, pelo prazo não superior a 12 (doze) anos;"
+        },
+        // Questão 53
+        {
+            id: 53,
+            question: "Um agente público praticou ato de improbidade que atentou contra os princípios da administração pública (Art. 11), consistente em negar publicidade a atos oficiais para beneficiar um terceiro. Não houve dano ao erário nem enriquecimento ilícito do agente. Sua remuneração mensal era de R$ 5.000,00. Conforme o Art. 12, III, da Lei nº 8.429/92, as sanções aplicáveis a essa conduta são:",
+            options: {
+                A: "perda da função pública e suspensão dos direitos políticos até 12 anos.",
+                B: "pagamento de multa civil de até 24 vezes o valor da remuneração percebida pelo agente e proibição de contratar com o poder público por prazo não superior a 4 anos.",
+                C: "ressarcimento integral do dano e pagamento de multa civil equivalente ao valor do dano.",
+                D: "apenas a perda da função pública.",
+                E: "pagamento de multa civil de até 100 vezes o valor da remuneração e suspensão dos direitos políticos até 8 anos.",
+                F: "suspensão dos direitos políticos até 4 anos e proibição de contratar com o poder público por prazo não superior a 4 anos."
+            },
+            answer: 'B',
+            page: 41,
+            article: "Art. 12, III, da Lei nº 8.429/92",
+            transcription: "Art. 12, III - na hipótese do art. 11 desta Lei, pagamento de multa civil de até 24 (vinte e quatro) vezes o valor da remuneração percebida pelo agente e proibição de contratar com o poder público ou de receber benefícios ou incentivos fiscais ou creditícios, direta ou indiretamente, ainda que por intermédio de pessoa jurídica da qual seja sócio majoritário, pelo prazo não superior a 4 (quatro) anos;"
+        },
+        // Questão 54
+        {
+            id: 54,
+            question: "Um agente público, ocupante de um cargo efetivo em uma autarquia federal, foi condenado por ato de improbidade que importou em enriquecimento ilícito. A sentença determinou a sanção de perda da função pública. Na época do cometimento da infração, ele também ocupava, licitamente, um cargo de professor em uma universidade estadual. De acordo com o Art. 12, § 1º, da Lei nº 8.429/92, a sanção de perda da função pública:",
+            options: {
+                A: "atinge todos os vínculos que o agente detém com o poder público, independentemente de sua natureza.",
+                B: "atinge apenas o vínculo de mesma qualidade e natureza que o agente detinha com o poder público na época do cometimento da infração.",
+                C: "pode, na hipótese de enriquecimento ilícito e em caráter excepcional, ser estendida aos demais vínculos, consideradas as circunstâncias do caso e a gravidade da infração.",
+                D: "atinge apenas o vínculo relacionado ao ato de improbidade, mas a alternativa B está incorreta por não mencionar a possibilidade de extensão.",
+                E: "as alternativas B e C estão corretas.",
+                F: "não pode ser aplicada se o agente já se aposentou do cargo em que cometeu a infração."
+            },
+            answer: 'E',
+            page: 42,
+            article: "Art. 12, § 1º, da Lei nº 8.429/92",
+            transcription: "Art. 12, § 1º A sanção de perda da função pública, nas hipóteses dos incisos I e II do caput deste artigo, atinge apenas o vínculo de mesma qualidade e natureza que o agente público ou político detinha com o poder público na época do cometimento da infração, podendo o magistrado, em caráter excepcional, estendê-la aos demais vínculos, consideradas as circunstâncias do caso e a gravidade da infração."
+        },
+        // Questão 55
+        {
+            id: 55,
+            question: "Um réu com vasto patrimônio foi condenado por improbidade a pagar uma multa civil. O juiz, ao analisar a situação econômica do réu, considerou que o valor da multa, calculado na forma da lei, seria ineficaz para a reprovação e prevenção do ato. O Art. 12, § 2º, da Lei nº 8.429/92, prevê uma medida para essa situação. A multa pode ser:",
+            options: {
+                A: "aumentada até o triplo, a critério do juiz.",
+                B: "aumentada até o dobro, se o juiz considerar que o valor calculado é ineficaz em virtude da situação econômica do réu.",
+                C: "substituída por outra sanção mais gravosa, como a suspensão dos direitos políticos por prazo maior.",
+                D: "aumentada em 50%, independentemente da situação econômica, se o ato for considerado de extrema gravidade.",
+                E: "aumentada até o dobro, apenas se o ato tiver causado dano ao erário de grande monta.",
+                F: "mantida no valor original, pois a situação econômica do réu não é critério para dosimetria da pena de multa."
+            },
+            answer: 'B',
+            page: 43,
+            article: "Art. 12, § 2º, da Lei nº 8.429/92",
+            transcription: "Art. 12, § 2º A multa pode ser aumentada até o dobro, se o juiz considerar que, em virtude da situação econômica do réu, o valor calculado na forma dos incisos I, II e III do caput deste artigo é ineficaz para reprovação e prevenção do ato de improbidade."
+        },
+        // Questão 56
+        {
+            id: 56,
+            question: "Uma pessoa jurídica foi condenada por ato de improbidade. A aplicação de uma sanção de proibição de contratar com o poder público em âmbito nacional poderia levar à falência da empresa, que gera milhares de empregos. Conforme o Art. 12, §§ 3º e 4º, da Lei nº 8.429/92, na responsabilização da pessoa jurídica:",
+            options: {
+                A: "as sanções devem ser aplicadas em sua máxima extensão, independentemente dos impactos sociais e econômicos.",
+                B: "a sanção de proibição de contratar com o poder público fica restrita ao ente público lesado, mas, em caráter excepcional, pode ser estendida, observados os impactos para preservar a função social da pessoa jurídica.",
+                C: "a responsabilidade da pessoa jurídica é afastada para preservar os empregos.",
+                D: "a sanção de proibição de contratar sempre se estende a todos os entes da federação.",
+                E: "a empresa pode optar por pagar uma multa majorada em troca da não aplicação da proibição de contratar.",
+                F: "os efeitos econômicos e sociais só são considerados se a empresa não tiver fins lucrativos."
+            },
+            answer: 'B',
+            page: 44,
+            article: "Art. 12, §§ 3º e 4º, da Lei nº 8.429/92",
+            transcription: "§ 3º Na responsabilização da pessoa jurídica, deverão ser considerados os efeitos econômicos e sociais das sanções, de modo a viabilizar a manutenção de suas atividades. § 4º Em caráter excepcional e por motivos relevantes devidamente justificados, a sanção de proibição de contratação com o poder público pode extrapolar o ente público lesado pelo ato de improbidade, observados os impactos econômicos e sociais das sanções, de forma a preservar a função social da pessoa jurídica."
+        },
+        // Questão 57
+        {
+            id: 57,
+            question: "Uma empresa foi sancionada com a proibição de contratar com o poder público. Para garantir a efetividade da sanção, a Lei nº 8.429/92, em seu Art. 12, § 8º, determina que esta sanção deverá constar de um cadastro específico. Qual é este cadastro?",
+            options: {
+                A: "Cadastro Nacional de Condenações Cíveis por Ato de Improbidade Administrativa (CNCIA).",
+                B: "Cadastro de Entidades Inidôneas da Controladoria-Geral da União (CEI/CGU).",
+                C: "Cadastro Nacional de Empresas Inidôneas e Suspensas (CEIS) de que trata a Lei nº 12.846/13.",
+                D: "Sistema de Cadastramento Unificado de Fornecedores (SICAF).",
+                E: "Cadastro de Licitantes do respectivo ente federativo lesado.",
+                F: "Cadastro Nacional de Pessoas Jurídicas (CNPJ), com uma anotação de restrição."
+            },
+            answer: 'C',
+            page: 45,
+            article: "Art. 12, § 8º, da Lei nº 8.429/92",
+            transcription: "Art. 12, § 8º A sanção de proibição de contratação com o poder público deverá constar do Cadastro Nacional de Empresas Inidôneas e Suspensas (Ceis) de que trata a Lei nº 12.846, de 1º de agosto de 2013, observadas as limitações territoriais contidas em decisão judicial, conforme o disposto no § 4º deste artigo."
+        },
+        // Questão 58
+        {
+            id: 58,
+            question: "Um servidor cometeu um ato de improbidade de menor ofensa aos bens jurídicos tutelados pela lei, sem causar dano patrimonial efetivo, mas obtendo uma pequena vantagem indevida. O juiz, ao aplicar a sanção, considerou a baixa gravidade do ato. Nos termos do Art. 12, § 5º, da Lei nº 8.429/92, no caso de atos de menor ofensa, a sanção:",
+            options: {
+                A: "será sempre a perda da função pública.",
+                B: "limitar-se-á à aplicação de multa, sem prejuízo do ressarcimento do dano e da perda dos valores obtidos, quando for o caso.",
+                C: "será convertida em advertência, por escrito.",
+                D: "será afastada, aplicando-se o princípio da insignificância.",
+                E: "limitar-se-á à suspensão dos direitos políticos pelo prazo mínimo.",
+                F: "será exclusivamente o ressarcimento do dano, afastando-se a multa."
+            },
+            answer: 'B',
+            page: 46,
+            article: "Art. 12, § 5º, da Lei nº 8.429/92",
+            transcription: "Art. 12, § 5º No caso de atos de menor ofensa aos bens jurídicos tutelados por esta Lei, a sanção limitar-se-á à aplicação de multa, sem prejuízo do ressarcimento do dano e da perda dos valores obtidos, se for o caso."
+        },
+        // Questão 59
+        {
+            id: 59,
+            question: "Um agente público foi condenado em três instâncias distintas (administrativa, criminal e de improbidade) pelos mesmos fatos que causaram lesão ao patrimônio público. Na instância administrativa, ele já efetuou o ressarcimento de parte do dano. De acordo com o Art. 12, § 6º, da Lei nº 8.429/92, se ocorrer lesão ao patrimônio público, a reparação do dano:",
+            options: {
+                A: "deverá ser paga integralmente em cada uma das instâncias, de forma independente.",
+                B: "deverá deduzir o ressarcimento ocorrido nas instâncias criminal, civil e administrativa que tiver por objeto os mesmos fatos.",
+                C: "será devida apenas na esfera de improbidade, que absorve as demais.",
+                D: "poderá ser compensada com créditos que o agente tenha a receber do poder público.",
+                E: "será paga apenas na instância que primeiro proferir a decisão condenatória.",
+                F: "não poderá ser deduzida, mas o agente poderá pedir a restituição do valor pago a mais em ação própria."
+            },
+            answer: 'B',
+            page: 47,
+            article: "Art. 12, § 6º, da Lei nº 8.429/92",
+            transcription: "Art. 12, § 6º Se ocorrer lesão ao patrimônio público, a reparação do dano a que se refere esta Lei deverá deduzir o ressarcimento ocorrido nas instâncias criminal, cível e administrativa que tiver por objeto os mesmos fatos."
+        },
+        // Questão 60
+        {
+            id: 60,
+            question: "Após uma longa batalha judicial, um ex-prefeito foi condenado por ato de improbidade administrativa. A sentença transitou em julgado em 10 de maio de 2024. Conforme o Art. 12, § 9º, da Lei nº 8.429/92, as sanções previstas na lei somente poderão ser executadas:",
+            options: {
+                A: "após a decisão de segunda instância, ainda que pendentes recursos especiais.",
+                B: "imediatamente após a publicação da sentença de primeiro grau.",
+                C: "após o trânsito em julgado da sentença condenatória.",
+                D: "após a manifestação do Tribunal de Contas sobre a extensão do dano.",
+                E: "a partir do momento em que o réu for intimado da sentença condenatória.",
+                F: "para as sanções patrimoniais, imediatamente; para as demais, após o trânsito em julgado."
+            },
+            answer: 'C',
+            page: 47,
+            article: "Art. 12, § 9º, da Lei nº 8.429/92",
+            transcription: "Art. 12, § 9º As sanções previstas neste artigo somente poderão ser executadas após o trânsito em julgado da sentença condenatória."
+        },
+        // Questão 61
+        {
+            id: 61,
+            question: "Antônio foi condenado em dois processos distintos por atos de improbidade administrativa. O primeiro, por um ilícito continuado, resultou em uma sanção de suspensão de direitos políticos por 8 anos. O segundo, por um novo ato ilícito, resultou em uma sanção de 10 anos de suspensão. Na fase de cumprimento da sentença, ele requer ao juiz a unificação das sanções. Conforme o Art. 18-A da Lei nº 8.429/92, o juiz:",
+            options: {
+                A: "não poderá unificar as sanções, que devem ser cumpridas sucessivamente.",
+                B: "somará as sanções, totalizando 18 anos de suspensão.",
+                C: "aplicará a maior sanção, aumentada de um terço, para o ilícito continuado, e somará a sanção do novo ato ilícito.",
+                D: "unificará as sanções, mas observará o limite máximo de 20 anos para a suspensão de direitos políticos e a proibição de contratar.",
+                E: "poderá escolher a forma de unificação mais benéfica ao poder público.",
+                F: "unificará as sanções, mas o limite máximo a ser observado é de 14 anos, correspondente à maior sanção prevista na lei."
+            },
+            answer: 'D',
+            page: 48,
+            article: "Art. 18-A da Lei nº 8.429/92",
+            transcription: "Art. 18-A. A requerimento do réu, na fase de cumprimento de sentença, o juiz unificará as sanções, se for o caso, e observará como limite máximo o prazo de 20 (vinte) anos para a sanção de suspensão dos direitos políticos e para a sanção de proibição de contratar ou de receber benefícios ou incentivos fiscais ou creditícios do poder público."
+        },
+        // Questão 62
+        {
+            id: 62,
+            question: "Marta, servidora pública, faleceu durante o curso de uma ação de improbidade em que era ré por atentar contra os princípios da administração pública (Art. 11). O ato não causou dano ao erário nem gerou enriquecimento ilícito. O Ministério Público pretendeu prosseguir com a ação contra seus herdeiros. De acordo com o Art. 8º da Lei nº 8.429/92, a responsabilidade do sucessor ou herdeiro:",
+            options: {
+                A: "é integral, abrangendo todas as sanções, inclusive a multa civil.",
+                B: "não existe, pois a ação de improbidade é personalíssima.",
+                C: "existe apenas se o falecido tiver causado dano ao erário ou se enriquecido ilicitamente, limitando-se à reparação.",
+                D: "existe para todos os tipos de improbidade, mas se limita à multa civil.",
+                E: "é transferida aos herdeiros, que podem ter seus direitos políticos suspensos.",
+                F: "só existe se a morte ocorrer após o trânsito em julgado da sentença condenatória."
+            },
+            answer: 'C',
+            page: 15,
+            article: "Art. 8º da Lei nº 8.429/92",
+            transcription: "Art. 8º O sucessor ou o herdeiro daquele que causar dano ao erário ou que se enriquecer ilicitamente estão sujeitos apenas à obrigação de repará-lo até o limite do valor da herança ou do patrimônio transferido."
+        },
+        // Questão 63
+        {
+            id: 63,
+            question: "Em uma ação de improbidade por lesão ao erário, o juiz condenou o réu à perda da função pública, suspensão dos direitos políticos por 10 anos, multa civil e ressarcimento do dano. O réu também havia obtido um pequeno acréscimo patrimonial ilícito com a conduta. O Art. 12, II, da Lei nº 8.429/92, prevê a sanção de perda dos bens ou valores acrescidos ilicitamente ao patrimônio na hipótese de ato do Art. 10. Essa sanção será aplicada:",
+            options: {
+                A: "obrigatoriamente, em todos os casos de lesão ao erário.",
+                B: "apenas se concorrer esta circunstância (de acréscimo patrimonial ilícito).",
+                C: "apenas se o valor do acréscimo for superior ao do dano.",
+                D: "de forma presumida, cabendo ao réu provar que não houve acréscimo.",
+                E: "apenas se o Ministério Público fizer um pedido específico nesse sentido.",
+                F: "em dobro, como forma de punição adicional."
+            },
+            answer: 'B',
+            page: 41,
+            article: "Art. 12, II, da Lei nº 8.429/92",
+            transcription: "Art. 12, II - na hipótese do art. 10 desta Lei, perda dos bens ou valores acrescidos ilicitamente ao patrimônio, se concorrer esta circunstância, perda da função pública, suspensão dos direitos políticos até 12 (doze) anos..."
+        },
+        // Questão 64
+        {
+            id: 64,
+            question: "Um agente público foi condenado por ato de improbidade que importou em enriquecimento ilícito. A multa civil, neste caso, conforme o Art. 12, I, da Lei nº 8.429/92, será:",
+            options: {
+                A: "equivalente ao valor do dano causado ao erário.",
+                B: "de até 24 vezes o valor da remuneração do agente.",
+                C: "equivalente ao valor do acréscimo patrimonial.",
+                D: "fixada pelo juiz de forma discricionária, sem um parâmetro legal.",
+                E: "equivalente ao triplo do valor do acréscimo patrimonial.",
+                F: "de até 100 salários-mínimos."
+            },
+            answer: 'C',
+            page: 40,
+            article: "Art. 12, I, da Lei nº 8.429/92",
+            transcription: "Art. 12, I - na hipótese do art. 9º desta Lei, ... pagamento de multa civil equivalente ao valor do acréscimo patrimonial..."
+        },
+        // Questão 65
+        {
+            id: 65,
+            question: "As sanções previstas na Lei de Improbidade Administrativa podem ser aplicadas de forma isolada ou cumulativamente. Em qual das hipóteses de improbidade abaixo NÃO há previsão da sanção de perda da função pública nem de suspensão dos direitos políticos?",
+            options: {
+                A: "Atos que importam em enriquecimento ilícito (Art. 9º).",
+                B: "Atos que causam lesão ao erário (Art. 10).",
+                C: "Atos que atentam contra os princípios da administração pública (Art. 11).",
+                D: "Em nenhuma das hipóteses, pois todas preveem tais sanções.",
+                E: "Apenas nos atos de menor ofensa, independentemente da categoria.",
+                F: "Apenas quando o ato é praticado por particular em concurso com agente público."
+            },
+            answer: 'C',
+            page: 41,
+            article: "Art. 12, I, II e III da Lei nº 8.429/92",
+            transcription: "Art. 12, III - na hipótese do art. 11 desta Lei, pagamento de multa civil de até 24 (vinte e quatro) vezes o valor da remuneração percebida pelo agente e proibição de contratar com o poder público... (Não há menção à perda de função pública ou suspensão de direitos políticos)."
+        },
+        // Questão 66
+        {
+            id: 66,
+            question: "Júlio, prefeito, praticou um ato de improbidade que causou dano ao erário. Foi condenado ao ressarcimento integral do dano, no valor de R$ 150.000,00. Na fase de cumprimento de sentença, ele demonstrou incapacidade financeira de saldar o débito de imediato. Conforme o Art. 18, § 4º, da Lei nº 8.429/92, o juiz poderá:",
+            options: {
+                A: "perdoar a dívida, em razão da incapacidade financeira.",
+                B: "autorizar o parcelamento do débito em até 60 parcelas mensais.",
+                C: "autorizar o parcelamento do débito em até 48 parcelas mensais corrigidas monetariamente.",
+                D: "converter a obrigação de pagar em prestação de serviços à comunidade.",
+                E: "autorizar o parcelamento, mas apenas de 50% do valor, devendo o restante ser pago à vista.",
+                F: "negar o parcelamento, pois a obrigação de ressarcimento ao erário é inadiável."
+            },
+            answer: 'C',
+            page: 72,
+            article: "Art. 18, § 4º, da Lei nº 8.429/92",
+            transcription: "Art. 18, § 4º O juiz poderá autorizar o parcelamento do débito, a requerimento do réu, em até 48 (quarenta e oito) parcelas mensais corrigidas monetariamente, se o réu demonstrar incapacidade financeira de saldá-lo de imediato."
+        },
+        // Questão 67
+        {
+            id: 67,
+            question: "Uma sentença julgou procedente uma ação de improbidade por lesão ao erário. A pessoa jurídica prejudicada (um município) deveria iniciar o procedimento para cumprimento da sentença referente ao ressarcimento. Contudo, passados sete meses do trânsito em julgado, o município permaneceu inerte. De acordo com o Art. 18, § 2º, da Lei nº 8.429/92, neste caso:",
+            options: {
+                A: "a dívida prescreve, e o ressarcimento não pode mais ser exigido.",
+                B: "caberá ao Ministério Público proceder à respectiva liquidação e cumprimento da sentença.",
+                C: "o juiz extinguirá o processo de execução por abandono da causa.",
+                D: "o Ministério Público deverá ajuizar uma nova ação de cobrança contra o município.",
+                E: "o prazo para a pessoa jurídica agir é de 1 ano, portanto ela ainda está no prazo.",
+                F: "o réu condenado fica liberado da obrigação de ressarcir o dano."
+            },
+            answer: 'B',
+            page: 72,
+            article: "Art. 18, § 2º, da Lei nº 8.429/92",
+            transcription: "Art. 18, § 2º A Fazenda Pública, quando for o caso, promoverá as ações necessárias à complementação do ressarcimento do patrimônio público. (A interpretação consolidada, considerando a legitimidade do MP, é que ele assume essa titularidade em caso de inércia do ente lesado, que tem o prazo de 6 meses - Art. 17, §5º da Ação Civil Pública)."
+        },
+        // Questão 68
+        {
+            id: 68,
+            question: "Uma empresa foi contratada para prestar um serviço de limpeza a um órgão público. O contrato foi considerado irregular em uma ação de improbidade, e a empresa condenada a ressarcir o dano. No entanto, ficou comprovado que parte dos serviços foi efetivamente prestada e teve utilidade para a administração. Conforme o Art. 18, § 3º, da Lei nº 8.429/92, para fins de apuração do valor do ressarcimento:",
+            options: {
+                A: "deverão ser descontados os serviços efetivamente prestados.",
+                B: "o valor total do contrato deverá ser ressarcido, independentemente da prestação dos serviços.",
+                C: "apenas os lucros da empresa deverão ser devolvidos.",
+                D: "o valor a ser ressarcido será definido pelo Tribunal de Contas, em processo autônomo.",
+                E: "o desconto dos serviços prestados só é permitido se a empresa agiu de boa-fé.",
+                F: "o valor do ressarcimento será reduzido pela metade, a título de equidade."
+            },
+            answer: 'A',
+            page: 72,
+            article: "Art. 18, § 3º, da Lei nº 8.429/92",
+            transcription: "Art. 18, § 3º Para fins de apuração do valor do ressarcimento, deverão ser descontados os serviços efetivamente prestados."
+        },
+        // Questão 69
+        {
+            id: 69,
+            question: "Um agente público foi condenado por ato de improbidade que importou em enriquecimento ilícito e, também, causou dano ao erário. As sanções podem ser aplicadas de forma isolada ou cumulativa. O caput do Art. 12 da Lei nº 8.429/92 estabelece que a aplicação das cominações ocorre:",
+            options: {
+                A: "obrigatoriamente de forma cumulativa, para garantir a máxima reprovação.",
+                B: "de acordo com a gravidade do fato, podendo ser aplicadas isolada ou cumulativamente.",
+                C: "de forma isolada, devendo o juiz escolher a sanção mais adequada ao caso.",
+                D: "cumulativamente, mas limitadas a duas sanções por ato.",
+                E: "de acordo com a escolha do Ministério Público na petição inicial.",
+                F: "sempre de forma a priorizar as sanções patrimoniais sobre as restritivas de direitos."
+            },
+            answer: 'B',
+            page: 40,
+            article: "Art. 12, caput, da Lei nº 8.429/92",
+            transcription: "Art. 12. Independentemente do ressarcimento integral do dano patrimonial, se efetivo, e das sanções penais comuns e de responsabilidade, cíveis e administrativas previstas na legislação específica, está o responsável pelo ato de improbidade sujeito às seguintes cominações, que podem ser aplicadas isolada ou cumulativamente, de acordo com a gravidade do fato:"
+        },
+        // Questão 70
+        {
+            id: 70,
+            question: "A empresa 'Soluções Ltda.' foi condenada por ato de improbidade que causou prejuízo ao Município de Girassol. A sanção de proibição de contratar com o poder público foi aplicada. Conforme a regra geral do Art. 12, § 4º, da Lei nº 8.429/92, essa sanção:",
+            options: {
+                A: "atinge todos os entes da federação (União, Estados, DF e Municípios).",
+                B: "não pode extrapolar o ente público lesado pelo ato de improbidade.",
+                C: "atinge apenas o Poder Executivo do ente lesado, não se aplicando ao Legislativo e Judiciário.",
+                D: "pode ser estendida a outros entes, a pedido do réu.",
+                E: "tem validade por, no máximo, 5 anos, independentemente do que diz a sentença.",
+                F: "atinge o ente lesado e todos os municípios do mesmo estado."
+            },
+            answer: 'B',
+            page: 44,
+            article: "Art. 12, § 4º, da Lei nº 8.429/92",
+            transcription: "Art. 12, § 4º A sanção de proibição de contratação com o poder público não poderá extrapolar o ente público lesado pelo ato de improbidade, salvo em caráter excepcional e por motivos relevantes devidamente justificados..."
+        },
+        // Questão 71
+        {
+            id: 71,
+            question: "Qualquer pessoa poderá representar à autoridade administrativa competente para que seja instaurada investigação destinada a apurar a prática de ato de improbidade. Conforme o Art. 14, § 1º, da Lei nº 8.429/92, a representação, que será escrita ou reduzida a termo e assinada, deverá conter:",
+            options: {
+                A: "a qualificação do representante, as informações sobre o fato e sua autoria, e a indicação das provas de que tenha conhecimento.",
+                B: "apenas a descrição do fato, sendo a autoria e as provas apuradas posteriormente.",
+                C: "a qualificação do representante e o depósito de uma caução para cobrir eventuais danos por denunciação caluniosa.",
+                D: "a assinatura de um advogado e o reconhecimento de firma do representante.",
+                E: "a descrição do fato e a indicação de, no mínimo, duas testemunhas.",
+                F: "a qualificação do representante e a prova pré-constituída do dolo do agente público."
+            },
+            answer: 'A',
+            page: 56,
+            article: "Art. 14, § 1º, da Lei nº 8.429/92",
+            transcription: "Art. 14, § 1º A representação, que será escrita ou reduzida a termo e assinada, conterá a qualificação do representante, as informações sobre o fato e sua autoria e a indicação das provas de que tenha conhecimento."
+        },
+        // Questão 72
+        {
+            id: 72,
+            question: "Um cidadão apresentou uma representação anônima à autoridade administrativa, contendo informações detalhadas sobre um suposto ato de improbidade. De acordo com o Art. 14, §§ 1º e 2º, da Lei nº 8.429/92, a autoridade administrativa:",
+            options: {
+                A: "deverá instaurar a investigação imediatamente, pois o anonimato é garantido.",
+                B: "rejeitará a representação, em despacho fundamentado, por não conter a qualificação do representante.",
+                C: "encaminhará a representação diretamente ao Ministério Público, por não poder processá-la.",
+                D: "instaurará uma investigação preliminar para identificar o autor da denúncia.",
+                E: "aceitará a representação, mas o processo correrá em segredo de justiça.",
+                F: "rejeitará a representação, e essa rejeição impede que o caso seja levado ao Ministério Público."
+            },
+            answer: 'B',
+            page: 57,
+            article: "Art. 14, §§ 1º e 2º, da Lei nº 8.429/92",
+            transcription: "Art. 14, § 1º A representação, que será escrita ou reduzida a termo e assinada, conterá a qualificação do representante... § 2º A autoridade administrativa rejeitará a representação, em despacho fundamentado, se não contiver as formalidades estabelecidas no § 1º deste artigo. A rejeição não impede a representação ao Ministério Público, nos termos do art. 22 desta Lei."
+        },
+        // Questão 73
+        {
+            id: 73,
+            question: "Após o recebimento de uma representação que atende a todos os requisitos legais, a autoridade administrativa instaura um procedimento para apurar a prática de ato de improbidade. Uma comissão processante é designada. Conforme o Art. 15 da Lei nº 8.429/92, a comissão processante dará conhecimento da existência do procedimento:",
+            options: {
+                A: "apenas ao agente investigado, para garantir seu direito de defesa.",
+                B: "ao Ministério Público e ao Tribunal ou Conselho de Contas.",
+                C: "apenas ao Ministério Público, que é o titular da ação de improbidade.",
+                D: "à imprensa, em respeito ao princípio da publicidade.",
+                E: "ao Poder Judiciário, para que autorize a continuidade da investigação.",
+                F: "apenas ao Tribunal de Contas, que é o órgão de controle externo."
+            },
+            answer: 'B',
+            page: 58,
+            article: "Art. 15 da Lei nº 8.429/92",
+            transcription: "Art. 15. A comissão processante dará conhecimento ao Ministério Público e ao Tribunal ou Conselho de Contas da existência de procedimento administrativo para apurar a prática de ato de improbidade."
+        },
+        // Questão 74
+        {
+            id: 74,
+            question: "Na ação por improbidade administrativa, o Ministério Público formulou um pedido de indisponibilidade de bens do réu. Conforme o Art. 16 da Lei nº 8.429/92, este pedido pode ser formulado em caráter antecedente ou incidente, a fim de garantir:",
+            options: {
+                A: "o pagamento da futura multa civil e a reparação do dano.",
+                B: "a integral recomposição do erário ou do acréscimo patrimonial resultante de enriquecimento ilícito.",
+                C: "o pagamento dos honorários advocatícios e das custas processuais.",
+                D: "apenas o pagamento da multa civil, pois o ressarcimento é imprescritível.",
+                E: "a reparação do dano moral coletivo e a recomposição do erário.",
+                F: "a recomposição do erário, o acréscimo patrimonial e o valor da multa civil."
+            },
+            answer: 'B',
+            page: 59,
+            article: "Art. 16 da Lei nº 8.429/92",
+            transcription: "Art. 16. Na ação por improbidade administrativa, poderá ser formulado, em caráter antecedente ou incidente, pedido de indisponibilidade de bens dos réus, a fim de garantir a integral recomposição do erário ou do acréscimo patrimonial resultante de enriquecimento ilícito."
+        },
+        // Questão 75
+        {
+            id: 75,
+            question: "O Ministério Público ajuizou uma ação de improbidade e requereu a indisponibilidade de bens do réu. Para o deferimento do pedido, a lei exige a demonstração de certos requisitos. De acordo com o Art. 16, § 3º, da Lei nº 8.429/92, o pedido apenas será deferido mediante a demonstração no caso concreto de:",
+            options: {
+                A: "prova inequívoca do ato de improbidade e da intenção do réu de dilapidar o patrimônio.",
+                B: "perigo de dano irreparável ou de risco ao resultado útil do processo, após a oitiva do réu em 5 dias.",
+                C: "trânsito em julgado da decisão na esfera administrativa.",
+                D: "periculum in mora presumido, bastando a demonstração de indícios do ato de improbidade.",
+                E: "risco ao resultado útil do processo, sendo vedada a oitiva prévia do réu.",
+                F: "perigo de dano irreparável, devendo o réu ser ouvido no prazo de 15 dias."
+            },
+            answer: 'B',
+            page: 60,
+            article: "Art. 16, § 3º, da Lei nº 8.429/92",
+            transcription: "Art. 16, § 3º O pedido de indisponibilidade de bens a que se refere o caput deste artigo apenas será deferido mediante a demonstração no caso concreto de perigo de dano irreparável ou de risco ao resultado útil do processo, desde que o juiz se convença da probabilidade da ocorrência dos atos descritos na petição inicial com fundamento em provas robustas, diretivas e concretas."
+        },
+        // Questão 76
+        {
+            id: 76,
+            question: "Em uma ação de improbidade com três réus, o dano ao erário foi estimado em R$ 900.000,00. O juiz, ao decretar a indisponibilidade de bens, determinou o bloqueio de R$ 900.000,00 do patrimônio de cada um dos réus, totalizando R$ 2.700.000,00. Conforme o Art. 16, § 5º, da Lei nº 8.429/92, esta decisão está:",
+            options: {
+                A: "correta, pois a responsabilidade é solidária e cada réu responde pela totalidade do dano.",
+                B: "incorreta, pois a somatória dos valores declarados indisponíveis não poderá superar o montante indicado na petição inicial como dano ao erário ou como enriquecimento ilícito.",
+                C: "correta, pois a medida visa garantir também o pagamento da multa civil de cada réu.",
+                D: "incorreta, pois o valor deveria ser dividido igualmente entre os réus, cabendo R$ 300.000,00 a cada um.",
+                E: "correta, mas apenas se houver risco de insolvência de um dos réus.",
+                F: "incorreta, pois a indisponibilidade só pode atingir o patrimônio do réu principal."
+            },
+            answer: 'B',
+            page: 61,
+            article: "Art. 16, § 5º, da Lei nº 8.429/92",
+            transcription: "Art. 16, § 5º Se houver mais de um réu na ação, a somatória dos valores declarados indisponíveis não poderá superar o montante indicado na petição inicial como dano ao erário ou como enriquecimento ilícito."
+        },
+        // Questão 77
+        {
+            id: 77,
+            question: "O juiz decretou a indisponibilidade de bens de um réu em ação de improbidade. A ordem de prioridade dos bens a serem atingidos pela constrição é estabelecida pelo Art. 16, § 11, da Lei nº 8.429/92. Assinale a alternativa que indica corretamente o último bem na ordem de prioridade, a ser bloqueado apenas na inexistência dos demais.",
+            options: {
+                A: "Bens imóveis.",
+                B: "Veículos de via terrestre.",
+                C: "O bloqueio de contas bancárias.",
+                D: "Ações e quotas de sociedades.",
+                E: "Navios e aeronaves.",
+                F: "Pedras e metais preciosos."
+            },
+            answer: 'A',
+            page: 63,
+            article: "Art. 16, § 11, da Lei nº 8.429/92",
+            transcription: "Art. 16, § 11. A ordem de indisponibilidade de bens deverá priorizar veículos de via terrestre, bens imóveis, bens móveis em geral, semoventes, navios e aeronaves, ações e quotas de sociedades simples e empresárias, pedras e metais preciosos e, apenas na inexistência dos demais, o bloqueio de contas bancárias, de forma a garantir a subsistência do acusado e a manutenção da atividade empresária ao longo do processo."
+        },
+        // Questão 78
+        {
+            id: 78,
+            question: "Um réu em ação de improbidade possui apenas uma conta poupança com saldo de R$ 50.000,00 (equivalente a, aproximadamente, 35 salários-mínimos) e um imóvel que é seu bem de família, onde reside com seus filhos. O imóvel não foi adquirido com o produto do ato ilícito. De acordo com o Art. 16, §§ 13 e 14, da Lei nº 8.429/92, a decretação de indisponibilidade:",
+            options: {
+                A: "é permitida sobre ambos os bens, pois a improbidade afasta tais proteções.",
+                B: "é vedada sobre a quantia de até 40 salários-mínimos depositados em poupança e sobre o bem de família, neste caso.",
+                C: "é permitida sobre a conta poupança, mas vedada sobre o bem de família.",
+                D: "é permitida sobre o bem de família, mas vedada sobre a conta poupança.",
+                E: "é vedada sobre a conta poupança, mas apenas até o limite de 20 salários-mínimos.",
+                F: "é permitida sobre o bem de família, se for o único bem capaz de garantir o ressarcimento."
+            },
+            answer: 'B',
+            page: 64,
+            article: "Art. 16, §§ 13 e 14, da Lei nº 8.429/92",
+            transcription: "§ 13. É vedada a decretação de indisponibilidade da quantia de até 40 (quarenta) salários mínimos depositados em caderneta de poupança, em outras aplicações financeiras ou em conta-corrente. § 14. É vedada a decretação de indisponibilidade do bem de família do réu, salvo se comprovado que o imóvel seja fruto de vantagem patrimonial indevida, conforme descrito no art. 9º desta Lei."
+        },
+        // Questão 79
+        {
+            id: 79,
+            question: "Da decisão que deferir o pedido de indisponibilidade de bens em uma ação de improbidade administrativa, qual é o recurso cabível, nos termos do Art. 16, § 9º, da Lei nº 8.429/92?",
+            options: {
+                A: "Apelação.",
+                B: "Agravo de instrumento.",
+                C: "Recurso especial.",
+                D: "Mandado de segurança.",
+                E: "Embargos de declaração.",
+                F: "Não há recurso cabível para essa decisão."
+            },
+            answer: 'B',
+            page: 62,
+            article: "Art. 16, § 9º, da Lei nº 8.429/92",
+            transcription: "Art. 16, § 9º Da decisão que deferir ou indeferir a medida relativa à indisponibilidade de bens, caberá agravo de instrumento, nos termos da Lei nº 13.105, de 16 de março de 2015 (Código de Processo Civil)."
+        },
+        // Questão 80
+        {
+            id: 80,
+            question: "A Lei nº 14.230/21 alterou significativamente a legitimidade para a propositura da ação de improbidade administrativa. Contudo, o Supremo Tribunal Federal, no julgamento das ADIs 7042 e 7043, redefiniu o entendimento sobre o Art. 17 da lei. Atualmente, a ação para aplicação das sanções de improbidade pode ser proposta:",
+            options: {
+                A: "exclusivamente pelo Ministério Público.",
+                B: "pelo Ministério Público e, de forma concorrente e disjuntiva, pelas pessoas jurídicas interessadas (entes lesados).",
+                C: "por qualquer cidadão, mediante ação popular.",
+                D: "apenas pela pessoa jurídica lesada, tendo o Ministério Público atuação como fiscal da lei.",
+                E: "pelo Ministério Público ou pelo Tribunal de Contas.",
+                F: "pela Advocacia-Geral da União, com exclusividade, quando o ato lesar a União."
+            },
+            answer: 'B',
+            page: 65,
+            article: "Art. 17 da Lei nº 8.429/92 e Julgamento das ADIs 7042 e 7043 pelo STF",
+            transcription: "Art. 17. A ação para a aplicação das sanções de que trata esta Lei será proposta pelo Ministério Público... (O STF, ao julgar o tema, restabeleceu a legitimidade concorrente dos entes lesados para propor a ação)."
+        },
+        // Questão 81
+        {
+            id: 81,
+            question: "Proposta a ação de improbidade, o juiz, se a petição inicial estiver em devida forma, ordenará a citação dos requeridos para que a contestem. Conforme o Art. 17, § 7º, da Lei nº 8.429/92, qual é o prazo para a contestação e qual a sua natureza?",
+            options: {
+                A: "Prazo de 15 dias, individual para cada réu.",
+                B: "Prazo de 30 dias, comum a todos os réus.",
+                C: "Prazo de 15 dias, comum a todos os réus.",
+                D: "Prazo de 30 dias, individual para cada réu.",
+                E: "Prazo de 60 dias, comum a todos os réus.",
+                F: "Prazo em dobro, por se tratar de ação contra a Fazenda Pública."
+            },
+            answer: 'B',
+            page: 67,
+            article: "Art. 17, § 7º, da Lei nº 8.429/92",
+            transcription: "Art. 17, § 7º Estando a inicial em devida forma, o juiz dará seguimento à ação e ordenará a citação dos requeridos para que a contestem no prazo comum de 30 (trinta) dias, iniciado o prazo na forma do art. 231 da Lei nº 13.105, de 16 de março de 2015 (Código de Processo Civil)."
+        },
+        // Questão 82
+        {
+            id: 82,
+            question: "Durante o prazo de contestação em uma ação de improbidade, as partes vislumbraram a possibilidade de uma solução consensual. De acordo com o Art. 17, § 10-A, da Lei nº 8.429/92, elas poderão requerer ao juiz:",
+            options: {
+                A: "a suspensão do processo por prazo indeterminado, até a conclusão do acordo.",
+                B: "a interrupção do prazo para a contestação, por prazo não superior a 90 dias.",
+                C: "a remessa dos autos para um centro de mediação, suspendendo o prazo por 60 dias.",
+                D: "a interrupção do prazo para a contestação, por prazo não superior a 180 dias.",
+                E: "a suspensão do prazo para a contestação, por prazo não superior a 90 dias.",
+                F: "o arquivamento provisório do processo, que poderá ser reativado a qualquer tempo."
+            },
+            answer: 'B',
+            page: 68,
+            article: "Art. 17, § 10-A, da Lei nº 8.429/92",
+            transcription: "Art. 17, § 10-A. Havendo a possibilidade de solução consensual, as partes poderão requerer ao juiz a interrupção do prazo para a contestação, por prazo não superior a 90 (noventa) dias."
+        },
+        // Questão 83
+        {
+            id: 83,
+            question: "Após a réplica do Ministério Público, o juiz proferirá uma decisão de saneamento, na qual indicará com precisão a tipificação do ato de improbidade imputável ao réu. Conforme o Art. 17, § 10-C, da Lei nº 8.429/92, nesta fase, é vedado ao juiz:",
+            options: {
+                A: "determinar a produção de novas provas de ofício.",
+                B: "modificar o fato principal e a capitulação legal apresentada pelo autor.",
+                C: "rejeitar preliminares de contestação.",
+                D: "desmembrar o litisconsórcio.",
+                E: "julgar antecipadamente o mérito, se a causa estiver madura.",
+                F: "converter a ação em ação civil pública."
+            },
+            answer: 'B',
+            page: 69,
+            article: "Art. 17, § 10-C, da Lei nº 8.429/92",
+            transcription: "Art. 17, § 10-C. Após a réplica do Ministério Público, o juiz proferirá decisão na qual indicará com precisão a tipificação do ato de improbidade administrativa imputável ao réu, sendo-lhe vedado modificar o fato principal e a capitulação legal apresentada pelo autor."
+        },
+        // Questão 84
+        {
+            id: 84,
+            question: "Uma sentença de mérito em uma ação de improbidade condenou o réu por um tipo diverso daquele definido na petição inicial (o MP pediu condenação por lesão ao erário - Art. 10, e o juiz condenou por atentado aos princípios - Art. 11). Nos termos do Art. 17, § 10-F, da Lei nº 8.429/92, esta decisão é:",
+            options: {
+                A: "válida, pois o juiz pode dar aos fatos a qualificação jurídica que entender correta (da mihi factum, dabo tibi jus).",
+                B: "nula.",
+                C: "anulável, se a parte interessada recorrer no prazo legal.",
+                D: "válida, mas a pena deve ser adequada ao novo tipo.",
+                E: "válida, desde que não agrave a situação do réu.",
+                F: "nula, apenas se a condenação for por tipo mais grave."
+            },
+            answer: 'B',
+            page: 69,
+            article: "Art. 17, § 10-F, da Lei nº 8.429/92",
+            transcription: "Art. 17, § 10-F. Será nula a decisão de mérito que: I - deixar de se manifestar sobre algum dos argumentos deduzidos pelas partes, desde que capazes de, em tese, infirmar a conclusão adotada pelo julgador; II - decretar a indisponibilidade ou condenar o réu com base em fundamentos diversos daqueles alegados pelo autor na petição inicial."
+        },
+        // Questão 85
+        {
+            id: 85,
+            question: "O juiz, ao analisar uma ação de improbidade, identificou a existência de irregularidades administrativas a serem sanadas, mas verificou que não estavam presentes todos os requisitos para a imposição das sanções aos réus (por exemplo, faltou a comprovação do dolo). De acordo com o Art. 17, § 16, da Lei nº 8.429/92, o magistrado poderá:",
+            options: {
+                A: "extinguir o processo sem resolução de mérito.",
+                B: "julgar a demanda improcedente.",
+                C: "em decisão motivada, converter a ação de improbidade administrativa em ação civil pública.",
+                D: "remeter os autos ao Tribunal de Contas para que aplique as sanções administrativas cabíveis.",
+                E: "condenar os réus apenas ao ressarcimento do dano, afastando as demais sanções.",
+                F: "suspender o processo até que surjam novas provas."
+            },
+            answer: 'C',
+            page: 71,
+            article: "Art. 17, § 16, da Lei nº 8.429/92",
+            transcription: "Art. 17, § 16. A qualquer momento, se o magistrado identificar a existência de ilegalidades ou de irregularidades administrativas a serem sanadas sem que estejam presentes todos os requisitos para a imposição das sanções aos réus, poderá, em decisão motivada, converter a ação de improbidade administrativa em ação civil pública, regulada pela Lei nº 7.347, de 24 de julho de 1985."
+        },
+        // Questão 86
+        {
+            id: 86,
+            question: "Em uma ação de improbidade, o réu foi devidamente citado, mas não apresentou contestação no prazo legal. Conforme o Art. 17, § 19, I, da Lei nº 8.429/92, neste caso:",
+            options: {
+                A: "serão presumidos verdadeiros os fatos alegados pelo autor, e o juiz julgará o mérito antecipadamente.",
+                B: "não se aplica a presunção de veracidade dos fatos alegados pelo autor em caso de revelia.",
+                C: "o juiz nomeará um curador especial para apresentar a defesa do réu.",
+                D: "o processo será extinto sem resolução de mérito.",
+                E: "a presunção de veracidade se aplica, mas de forma relativa, admitindo prova em contrário.",
+                F: "o réu será condenado automaticamente às sanções máximas previstas em lei."
+            },
+            answer: 'B',
+            page: 71,
+            article: "Art. 17, § 19, I, da Lei nº 8.429/92",
+            transcription: "Art. 17, § 19. Não se aplicam na ação de improbidade administrativa: I - a presunção de veracidade dos fatos alegados pelo autor em caso de revelia;"
+        },
+        // Questão 87
+        {
+            id: 87,
+            question: "O Ministério Público celebrou um Acordo de Não Persecução Civil (ANPC) com um investigado antes do ajuizamento da ação. Para que o acordo seja válido, o Art. 17-B, § 1º, da Lei nº 8.429/92, exige o cumprimento cumulativo de alguns requisitos. Assinale a alternativa que NÃO corresponde a um desses requisitos.",
+            options: {
+                A: "A oitiva do ente federativo lesado.",
+                B: "A aprovação pelo órgão do Ministério Público competente para apreciar promoções de arquivamento de inquéritos civis.",
+                C: "A homologação judicial.",
+                D: "A confissão formal e circunstanciada da prática do ato de improbidade pelo investigado.",
+                E: "A aprovação pelo órgão do MP, no prazo de até 60 dias.",
+                F: "A homologação judicial, independentemente de o acordo ocorrer antes ou depois do ajuizamento da ação."
+            },
+            answer: 'D',
+            page: 73,
+            article: "Art. 17-B, § 1º, da Lei nº 8.429/92",
+            transcription: "Art. 17-B, § 1º Para que seja celebrado o acordo a que se refere o caput deste artigo, será necessária, cumulativamente: I - a oitiva do ente federativo lesado, em momento anterior ou posterior à propositura da ação; II - a aprovação, no prazo de até 60 (sessenta) dias, pelo órgão do Ministério Público competente para apreciar as promoções de arquivamento de inquéritos civis; e III - a homologação judicial."
+        },
+        // Questão 88
+        {
+            id: 88,
+            question: "Um investigado celebrou um ANPC com o Ministério Público, homologado judicialmente em 10 de janeiro de 2023. Em 15 de agosto de 2024, o Ministério Público tomou conhecimento de que o investigado descumpriu os termos do acordo. Conforme o Art. 17-B, § 7º, da Lei nº 8.429/92, uma das consequências do descumprimento é que o investigado:",
+            options: {
+                A: "será imediatamente preso.",
+                B: "ficará impedido de celebrar novo acordo pelo prazo de 5 anos.",
+                C: "terá seus bens leiloados para o cumprimento forçado do acordo.",
+                D: "responderá a um novo processo por crime de desobediência.",
+                E: "ficará impedido de celebrar novo acordo pelo prazo de 2 anos.",
+                F: "perderá automaticamente seus direitos políticos."
+            },
+            answer: 'B',
+            page: 74,
+            article: "Art. 17-B, § 7º, da Lei nº 8.429/92",
+            transcription: "Art. 17-B, § 7º Em caso de descumprimento do acordo a que se refere o caput deste artigo, o investigado ou o réu ficará impedido de celebrar novo acordo pelo prazo de 5 (cinco) anos, contado do conhecimento pelo Ministério Público do efetivo descumprimento."
+        },
+        // Questão 89
+        {
+            id: 89,
+            question: "A sentença proferida em uma ação de improbidade deve atender a diversos requisitos, conforme o Art. 17-C da Lei nº 8.429/92. Em caso de litisconsórcio passivo, com vários réus, o § 2º do referido artigo estabelece que a condenação:",
+            options: {
+                A: "ocorrerá de forma solidária entre todos os réus.",
+                B: "ocorrerá no limite da participação e dos benefícios diretos de cada um, vedada qualquer solidariedade.",
+                C: "será dividida em partes iguais entre os réus, independentemente da participação de cada um.",
+                D: "será solidária apenas para o ressarcimento do dano, e individual para a multa civil.",
+                E: "será individual, mas o juiz pode decretar a solidariedade se houver risco de não pagamento.",
+                F: "ocorrerá no limite da participação de cada um, mas a responsabilidade pelo ressarcimento do dano é sempre solidária."
+            },
+            answer: 'B',
+            page: 75,
+            article: "Art. 17-C, § 2º, da Lei nº 8.429/92",
+            transcription: "Art. 17-C, § 2º Na hipótese de litisconsórcio passivo, a condenação ocorrerá no limite da participação e dos benefícios diretos de cada um, vedada qualquer solidariedade."
+        },
+        // Questão 90
+        {
+            id: 90,
+            question: "A ação por improbidade administrativa, de acordo com o Art. 17-D da Lei nº 8.429/92, é repressiva e de caráter sancionatório, não constituindo ação civil. É vedado o seu ajuizamento para:",
+            options: {
+                A: "a aplicação de sanções de caráter pessoal.",
+                B: "o ressarcimento de danos ao erário.",
+                C: "a proteção do patrimônio público e social, do meio ambiente e de outros interesses difusos, coletivos e individuais homogêneos.",
+                D: "a perda da função pública do agente ímprobo.",
+                E: "a aplicação de multa civil.",
+                F: "a suspensão dos direitos políticos."
+            },
+            answer: 'C',
+            page: 76,
+            article: "Art. 17-D da Lei nº 8.429/92",
+            transcription: "Art. 17-D. A ação por improbidade administrativa é repressiva, de caráter sancionatório, destinada à aplicação de sanções de caráter pessoal previstas nesta Lei, e não constitui ação civil, vedado seu ajuizamento para o controle de legalidade de políticas públicas e para a proteção do patrimônio público e social, do meio ambiente e de outros interesses difusos, coletivos e individuais homogêneos."
+        },
+        // Questão 91
+        {
+            id: 91,
+            question: "A ação para a aplicação das sanções previstas na Lei de Improbidade Administrativa prescreve em um determinado prazo. Conforme o Art. 23 da Lei nº 8.429/92, este prazo é de:",
+            options: {
+                A: "5 anos, contados do término do mandato, cargo ou função.",
+                B: "8 anos, contados a partir da ocorrência do fato ou, no caso de infrações permanentes, do dia em que cessou a permanência.",
+                C: "10 anos, contados da data do conhecimento do fato pela autoridade competente.",
+                D: "4 anos, contados da ocorrência do fato.",
+                E: "8 anos, contados a partir do trânsito em julgado do processo administrativo disciplinar.",
+                F: "5 anos, contados da data da ciência do Ministério Público."
+            },
+            answer: 'B',
+            page: 77,
+            article: "Art. 23 da Lei nº 8.429/92",
+            transcription: "Art. 23. A ação para a aplicação das sanções previstas nesta Lei prescreve em 8 (oito) anos, contados a partir da ocorrência do fato ou, no caso de infrações permanentes, do dia em que cessou a permanência."
+        },
+        // Questão 92
+        {
+            id: 92,
+            question: "Em 10 de março de 2020, um agente público praticou um ato de improbidade. Em 10 de fevereiro de 2024, o Ministério Público instaurou um inquérito civil para apurar o ilícito. A instauração do inquérito, conforme o Art. 23, § 1º, da Lei nº 8.429/92, tem um efeito sobre o prazo prescricional. Qual é esse efeito?",
+            options: {
+                A: "Interrompe o prazo prescricional, que recomeça a correr do zero após a conclusão do inquérito.",
+                B: "Suspende o curso do prazo prescricional por, no máximo, 180 dias corridos.",
+                C: "Zera o prazo prescricional, que passa a ser de 4 anos a partir da instauração.",
+                D: "Não tem efeito sobre o prazo prescricional, que continua a correr normalmente.",
+                E: "Suspende o prazo prescricional por até 1 ano, prorrogável por igual período.",
+                F: "Interrompe o prazo prescricional, que recomeça a correr pela metade."
+            },
+            answer: 'B',
+            page: 77,
+            article: "Art. 23, § 1º, da Lei nº 8.429/92",
+            transcription: "Art. 23, § 1º A instauração de inquérito civil ou de processo administrativo para apuração dos ilícitos referidos nesta Lei suspende o curso do prazo prescricional por, no máximo, 180 (cento e oitenta) dias corridos, recomeçando a correr após a sua conclusão ou, caso não concluído, após o término do prazo de suspensão."
+        },
+        // Questão 93
+        {
+            id: 93,
+            question: "O inquérito civil para apuração do ato de improbidade deve ser concluído em um prazo específico. De acordo com o Art. 23, § 2º, da Lei nº 8.429/92, este prazo é de:",
+            options: {
+                A: "180 dias corridos, improrrogáveis.",
+                B: "1 ano, contado da data do fato.",
+                C: "365 dias corridos, prorrogável uma única vez por igual período.",
+                D: "90 dias, prorrogável por mais 90 dias.",
+                E: "2 anos, sem possibilidade de prorrogação.",
+                F: "365 dias corridos, sem possibilidade de prorrogação."
+            },
+            answer: 'C',
+            page: 78,
+            article: "Art. 23, § 2º, da Lei nº 8.429/92",
+            transcription: "Art. 23, § 2º O inquérito civil para apuração do ato de improbidade será concluído no prazo de 365 (trezentos e sessenta e cinco) dias corridos, prorrogável uma única vez por igual período, mediante ato fundamentado submetido à revisão da instância competente do órgão ministerial, conforme dispuser a respectiva lei orgânica."
+        },
+        // Questão 94
+        {
+            id: 94,
+            question: "Uma ação de improbidade administrativa foi ajuizada em 05 de maio de 2024. A publicação da sentença condenatória ocorreu em 10 de junho de 2026. Conforme o Art. 23, §§ 4º e 5º, da Lei nº 8.429/92, a publicação da sentença condenatória:",
+            options: {
+                A: "suspende o prazo prescricional por 180 dias.",
+                B: "não afeta a contagem do prazo prescricional.",
+                C: "interrompe o prazo da prescrição, que recomeça a correr do dia da interrupção, pela metade do prazo previsto no caput (ou seja, por 4 anos).",
+                D: "interrompe o prazo da prescrição, que recomeça a correr integralmente (8 anos).",
+                E: "encerra a contagem do prazo prescricional, que não corre mais durante a fase recursal.",
+                F: "interrompe o prazo da prescrição, mas ele só volta a correr após o trânsito em julgado."
+            },
+            answer: 'C',
+            page: 79,
+            article: "Art. 23, §§ 4º e 5º, da Lei nº 8.429/92",
+            transcription: "§ 4º O prazo da prescrição é interrompido: I - pelo ajuizamento da ação de improbidade administrativa; ... IV - pela publicação da sentença condenatória. § 5º Interrompida a prescrição, o prazo recomeça a correr do dia da interrupção, pela metade do prazo previsto no caput deste artigo."
+        },
+        // Questão 95
+        {
+            id: 95,
+            question: "Um agente público, réu em uma ação de improbidade, foi absolvido na esfera criminal, em ação que discutia os mesmos fatos, por não existir prova suficiente para a condenação. A decisão foi proferida por juiz de primeiro grau. De acordo com o Art. 21, § 3º, da Lei nº 8.429/92, as sentenças cíveis e penais produzirão efeitos em relação à ação de improbidade quando concluírem pela:",
+            options: {
+                A: "inexistência da conduta ou negativa da autoria.",
+                B: "falta de provas ou atipicidade do fato.",
+                C: "prescrição da pretensão punitiva.",
+                D: "exclusão da ilicitude ou da culpabilidade.",
+                E: "qualquer hipótese de absolvição, em respeito à coisa julgada.",
+                F: "absolvição por falta de provas, desde que confirmada por decisão colegiada."
+            },
+            answer: 'A',
+            page: 81,
+            article: "Art. 21, § 4º, da Lei nº 8.429/92 (erro na numeração da questão, o dispositivo correto é § 4º)",
+            transcription: "Art. 21, § 4º A absolvição criminal em ação que discuta os mesmos fatos, confirmada por decisão colegiada, impede o trâmite da ação da qual trata esta Lei, havendo comunicação com todos os fundamentos de absolvição previstos no art. 386 do Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal)."
+        },
+        // Questão 96
+        {
+            id: 96,
+            question: "A Lei de Improbidade Administrativa prevê a possibilidade de afastamento cautelar do agente público do exercício de seu cargo. Conforme o Art. 20, § 1º, da lei, a autoridade judicial competente poderá determinar o afastamento, sem prejuízo da remuneração, quando a medida for:",
+            options: {
+                A: "solicitada pela autoridade administrativa, como medida disciplinar.",
+                B: "necessária à instrução processual ou para evitar a iminente prática de novos ilícitos.",
+                C: "conveniente para a imagem da administração pública.",
+                D: "necessária para garantir o ressarcimento ao erário.",
+                E: "requerida pelo Ministério Público, independentemente de fundamentação.",
+                F: "necessária para evitar a fuga do agente."
+            },
+            answer: 'B',
+            page: 82,
+            article: "Art. 20, caput, da Lei nº 8.429/92",
+            transcription: "Art. 20. A perda da função pública e a suspensão dos direitos políticos só se efetivam com o trânsito em julgado da sentença condenatória. § 1º A autoridade judicial competente poderá determinar o afastamento do agente público do exercício do cargo, do emprego ou da função, sem prejuízo da remuneração, quando a medida for necessária à instrução processual ou para evitar a iminente prática de novos ilícitos."
+        },
+        // Questão 97
+        {
+            id: 97,
+            question: "O afastamento cautelar do agente público, previsto no Art. 20 da Lei nº 8.429/92, tem um prazo de duração determinado. De acordo com o § 2º do referido artigo, o afastamento será de:",
+            options: {
+                A: "até 180 dias, improrrogáveis.",
+                B: "até 90 dias, prorrogáveis uma única vez por igual prazo, mediante decisão motivada.",
+                C: "por prazo indeterminado, até o final da instrução processual.",
+                D: "até 60 dias, prorrogáveis por mais duas vezes.",
+                E: "até 90 dias, improrrogáveis.",
+                F: "pelo mesmo prazo da suspensão preventiva prevista no estatuto do servidor."
+            },
+            answer: 'B',
+            page: 82,
+            article: "Art. 20, § 2º, da Lei nº 8.429/92",
+            transcription: "Art. 20, § 2º O afastamento previsto no § 1º deste artigo será de até 90 (noventa) dias, prorrogáveis uma única vez por igual prazo, mediante decisão motivada."
+        },
+        // Questão 98
+        {
+            id: 98,
+            question: "Um cidadão, sabendo que um agente público era inocente, apresentou uma representação por ato de improbidade contra ele, com o único intuito de prejudicá-lo. Conforme o Art. 19 da Lei nº 8.429/92, esta conduta:",
+            options: {
+                A: "constitui crime, punível com detenção de 6 a 10 meses e multa.",
+                B: "é uma infração administrativa, sujeitando o denunciante a uma multa.",
+                C: "não gera consequências para o denunciante, que agiu no exercício regular de um direito.",
+                D: "constitui crime, mas apenas se a representação levar à instauração de uma ação judicial.",
+                E: "sujeita o denunciante a indenizar o denunciado, mas não constitui crime.",
+                F: "constitui crime de calúnia, previsto no Código Penal, afastando a aplicação do Art. 19."
+            },
+            answer: 'A',
+            page: 83,
+            article: "Art. 19 da Lei nº 8.429/92",
+            transcription: "Art. 19. Constitui crime a representação por ato de improbidade contra agente público ou terceiro beneficiário, quando o autor da denúncia o sabe inocente. Pena: detenção de 6 (seis) a 10 (dez) meses e multa."
+        },
+        // Questão 99
+        {
+            id: 99,
+            question: "A posse e o exercício de agente público ficam condicionados à apresentação de uma declaração de bens. Caso o agente público se recuse a prestar a declaração dentro do prazo determinado ou preste declaração falsa, ele estará sujeito a uma sanção específica, prevista no Art. 13, § 3º, da Lei nº 8.429/92. Qual é essa sanção?",
+            options: {
+                A: "Multa de 10% sobre sua remuneração.",
+                B: "Suspensão por 90 dias.",
+                C: "Pena de demissão, sem prejuízo de outras sanções cabíveis.",
+                D: "Advertência.",
+                E: "Inelegibilidade por 8 anos.",
+                F: "Proibição de assumir o cargo ou função."
+            },
+            answer: 'C',
+            page: 84,
+            article: "Art. 13, § 3º, da Lei nº 8.429/92",
+            transcription: "Art. 13, § 3º Será apenado com a pena de demissão, sem prejuízo de outras sanções cabíveis, o agente público que se recusar a prestar a declaração dos bens a que se refere o caput deste artigo dentro do prazo determinado ou que a prestar falsamente."
+        },
+        // Questão 100
+        {
+            id: 100,
+            question: "Em uma ação de improbidade julgada improcedente, ficou comprovado que o Ministério Público agiu com má-fé ao propor a demanda, utilizando-a para perseguição política. O réu absolvido teve altos custos com sua defesa. De acordo com o Art. 23-B, § 2º, da Lei nº 8.429/92:",
+            options: {
+                A: "não haverá condenação em honorários sucumbenciais, pois o MP goza de isenção.",
+                B: "haverá condenação em honorários sucumbenciais em caso de improcedência da ação, se comprovada má-fé.",
+                C: "o réu deverá arcar com seus próprios honorários, mesmo com a má-fé do autor.",
+                D: "a condenação em honorários só ocorre se a ação for julgada procedente.",
+                E: "haverá condenação em honorários, independentemente da comprovação de má-fé.",
+                F: "o valor dos honorários será pago pelo Estado, e não pelo Ministério Público."
+            },
+            answer: 'B',
+            page: 85,
+            article: "Art. 23-B, § 2º, da Lei nº 8.429/92",
+            transcription: "Art. 23-B. A ação de improbidade administrativa seguirá o procedimento comum previsto na Lei nº 13.105, de 16 de março de 2015 (Código de Processo Civil), observadas as disposições desta Lei. § 2º Haverá condenação em honorários sucumbenciais em caso de improcedência da ação de improbidade se comprovada má-fé."
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let userAnswers = new Array(quizData.length).fill(null);
+    let score = 0;
+
+    // DOM Elements
+    const quizContainer = document.getElementById('quiz-container');
+    const scoreContainer = document.getElementById('score-container');
+    const progressBar = document.getElementById('progress-bar');
+    const questionNumberEl = document.getElementById('question-number');
+    const questionTextEl = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const justificationArea = document.getElementById('justification-area');
+    const feedbackTitle = document.getElementById('feedback-title');
+    const justificationText = document.getElementById('justification-text');
+    const pageRef = document.getElementById('page-ref');
+    const articleRef = document.getElementById('article-ref');
+    const articleTranscription = document.getElementById('article-transcription');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const questionCounter = document.getElementById('question-counter');
+    const finalScoreEl = document.getElementById('final-score');
+    const restartBtn = document.getElementById('restart-btn');
+
+    function loadQuestion(index) {
+        // Hide justification area
+        justificationArea.classList.add('hidden');
+
+        const question = quizData[index];
+        questionNumberEl.textContent = `Questão ${question.id}`;
+        questionTextEl.textContent = question.question;
+
+        optionsContainer.innerHTML = '';
+        Object.entries(question.options).forEach(([key, value]) => {
+            const button = document.createElement('button');
+            button.className = 'option-btn w-full text-left p-4 border-2 border-gray-300 rounded-lg hover:bg-gray-100 disabled:opacity-70 disabled:cursor-not-allowed';
+            button.innerHTML = `<span class="font-bold mr-2">${key})</span> ${value}`;
+            button.dataset.option = key;
+            
+            // Re-apply styles if user returns to this question
+            if (userAnswers[index] !== null) {
+                if(userAnswers[index].selected === key) {
+                    button.classList.add('selected');
+                }
+            }
+
+            button.addEventListener('click', () => selectOption(key));
+            optionsContainer.appendChild(button);
+        });
+
+        updateNavigation();
+        updateProgressBar();
+    }
+
+    function selectOption(optionKey) {
+        // Store the answer
+        const question = quizData[currentQuestionIndex];
+        const isCorrect = optionKey === question.answer;
+
+        userAnswers[currentQuestionIndex] = {
+            selected: optionKey,
+            correct: isCorrect
+        };
+        
+        // Disable all options
+        const optionButtons = optionsContainer.querySelectorAll('.option-btn');
+        optionButtons.forEach(btn => {
+            btn.disabled = true;
+            btn.classList.remove('selected', 'hover:bg-gray-100');
+            // Style the selected and correct/incorrect options
+            if (btn.dataset.option === optionKey) {
+                btn.classList.add(isCorrect ? 'correct' : 'incorrect');
+            } else if (btn.dataset.option === question.answer) {
+                 btn.classList.add('correct');
+            }
+        });
+        
+        // Show justification
+        showJustification(isCorrect);
+        
+        // Update score if the answer is correct and it's the first time answering
+        // This logic is now handled at the end to allow changing answers
+    }
+    
+    function showJustification(isCorrect) {
+        const question = quizData[currentQuestionIndex];
+        feedbackTitle.textContent = isCorrect ? 'Resposta Correta!' : 'Resposta Incorreta!';
+        feedbackTitle.className = `text-xl font-bold mb-3 ${isCorrect ? 'text-green-600' : 'text-red-600'}`;
+        justificationText.textContent = `A alternativa correta é a ${question.answer}.`;
+        pageRef.textContent = question.page;
+        articleRef.textContent = question.article;
+        articleTranscription.textContent = question.transcription;
+        justificationArea.classList.remove('hidden');
+    }
+
+    function updateNavigation() {
+        prevBtn.disabled = currentQuestionIndex === 0;
+        if (currentQuestionIndex === quizData.length - 1) {
+            nextBtn.textContent = 'Finalizar';
+        } else {
+            nextBtn.textContent = 'Próxima';
+        }
+        questionCounter.textContent = `${currentQuestionIndex + 1} / ${quizData.length}`;
+    }
+
+    function updateProgressBar() {
+        const progress = ((currentQuestionIndex + 1) / quizData.length) * 100;
+        progressBar.style.width = `${progress}%`;
+    }
+    
+    function showFinalScore() {
+        score = userAnswers.filter(answer => answer && answer.correct).length;
+        quizContainer.classList.add('hidden');
+        scoreContainer.classList.remove('hidden');
+        finalScoreEl.textContent = `${score} / ${quizData.length}`;
+    }
+    
+    function restartQuiz() {
+        currentQuestionIndex = 0;
+        score = 0;
+        userAnswers.fill(null);
+        scoreContainer.classList.add('hidden');
+        quizContainer.classList.remove('hidden');
+        loadQuestion(currentQuestionIndex);
+    }
+    
+    // Event Listeners
+    prevBtn.addEventListener('click', () => {
+        if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            loadQuestion(currentQuestionIndex);
+        }
+    });
+
+    nextBtn.addEventListener('click', () => {
+        if (userAnswers[currentQuestionIndex] === null) {
+            // Optional: Alert user to answer before proceeding
+            alert("Por favor, selecione uma alternativa.");
+            return;
+        }
+
+        if (currentQuestionIndex < quizData.length - 1) {
+            currentQuestionIndex++;
+            loadQuestion(currentQuestionIndex);
+        } else {
+            showFinalScore();
+        }
+    });
+    
+    restartBtn.addEventListener('click', restartQuiz);
+
+    // Initial Load
+    loadQuestion(currentQuestionIndex);
+
+</script>
+
+</body>
+</html>
